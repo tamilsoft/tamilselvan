@@ -1,0 +1,1146 @@
+/* ==========================================================================
+   Case study page (work-*.html)
+   Loaded last, on that page only. Everything is scoped to .cs-case, because
+   the projects and 404 pages share the cs- classes in app.css.
+   ========================================================================== */
+
+.cs-case {
+    --cs-container: 1360px;
+    --cs-gutter: clamp(20px, 5vw, 72px);
+    --cs-measure: 42rem;
+    --cs-ink-soft: #4a4a54;
+    --cs-ink-faint: #696974;
+    --cs-red: #c3323a;
+    --cs-red-dark: #a82830;
+    --cs-nav-h: 63px;
+}
+/* overflow:hidden on the body would stop the chapter menu from sticking. */
+.cs-case {
+    overflow-x: clip;
+}
+.cs-case .cs-navbar__back {
+    min-height: 44px;
+    margin: -9px 0;
+    text-transform: none;
+    font-size: .9375rem;
+}
+.cs-case .cs-navbar__back:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* --- Opening: title, the product, the results ---------------------------- */
+
+.cs-case .cs-hero {
+    padding: clamp(40px, 5vw, 72px) 0 0;
+}
+.cs-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+.cs-hero__grid--plain {
+    grid-template-columns: minmax(0, 1fr);
+}
+.cs-case .cs-hero__meta {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 32px;
+    font-size: .875rem;
+    text-transform: none;
+}
+.cs-case .cs-hero__category {
+    color: #ff8f94;
+}
+.cs-case .cs-hero__year {
+    padding-left: 14px;
+    color: rgba(255, 255, 255, .72);
+}
+.cs-case .cs-hero__title {
+    margin-bottom: 20px;
+    font-size: clamp(2.375rem, 5vw, 4.25rem);
+    line-height: 1.05;
+    text-wrap: balance;
+}
+.cs-case .cs-hero__subtitle {
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    color: rgba(255, 255, 255, .8);
+    text-wrap: pretty;
+}
+.cs-hero__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* One row of results, used under the title and again in the impact chapter. */
+.cs-case .cs-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 40px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.cs-case .cs-stat {
+    padding: 20px 20px 0 0;
+    border: 0;
+    border-top: 2px solid var(--cs-ink);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.cs-case .cs-stat__value {
+    margin-bottom: 8px;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    color: var(--cs-red);
+}
+.cs-case .cs-stat__value::after {
+    content: none;
+}
+.cs-case .cs-stat__label {
+    margin: 0;
+    font-size: .9375rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--cs-ink-soft);
+}
+.cs-case .cs-hero .cs-stats {
+    margin-top: clamp(36px, 4vw, 56px);
+}
+.cs-case .cs-hero .cs-stat {
+    padding: 24px 20px 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+}
+.cs-case .cs-hero .cs-stat__value {
+    color: #fff;
+}
+.cs-case .cs-hero .cs-stat__label {
+    color: rgba(255, 255, 255, .72);
+}
+
+/* --- Facts and the case file --------------------------------------------- */
+
+.cs-case .cs-facts {
+    padding: 32px 0;
+}
+.cs-case .cs-facts__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    gap: 24px;
+    padding: 0;
+    border: 0;
+}
+.cs-case .cs-fact__label {
+    margin-bottom: 4px;
+    font-size: .8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.cs-case .cs-fact__value {
+    font-size: .9375rem;
+    font-weight: 600;
+}
+.cs-case .cs-casefile {
+    padding: 0;
+}
+.cs-case .cs-casefile__card {
+    box-shadow: none;
+}
+.cs-case .cs-casefile__eyebrow,
+.cs-case .cs-casefile__k {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: .9375rem;
+    color: #fff;
+}
+.cs-case .cs-casefile__eyebrow {
+    margin-bottom: 18px;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+.cs-case .cs-casefile__eyebrow::before {
+    content: none;
+}
+.cs-case .cs-casefile .cs-casefile__asked {
+    color: #fff;
+}
+
+/* --- The read: menu beside chapters -------------------------------------- */
+
+.cs-read {
+    padding-top: clamp(48px, 6vw, 88px);
+    padding-bottom: clamp(64px, 8vw, 120px);
+}
+.cs-read__body {
+    min-width: 0;
+}
+.cs-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cs-toc a {
+    display: flex;
+    align-items: center;
+    color: var(--cs-ink-soft);
+    text-decoration: none;
+    transition: color .2s;
+}
+.cs-toc a:hover {
+    color: var(--cs-red);
+}
+.cs-toc__name {
+    font-weight: 700;
+}
+.cs-toc__link {
+    font-size: .9375rem;
+    line-height: 1.35;
+}
+
+@media (min-width: 1100px) {
+    .cs-read {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: clamp(48px, 5.5vw, 80px);
+    }
+    .cs-toc {
+        position: sticky;
+        top: calc(var(--cs-nav-h) + 32px);
+        align-self: start;
+        max-height: calc(100vh - var(--cs-nav-h) - 64px);
+        overflow-y: auto;
+    }
+    .cs-toc__toggle {
+        display: none;
+    }
+    .cs-toc a {
+        min-height: 36px;
+    }
+    .cs-toc .cs-toc__link {
+        min-height: 34px;
+        padding: 4px 0 4px 16px;
+        border-left: 2px solid var(--cs-rule);
+    }
+    .cs-toc .cs-toc__link[aria-current] {
+        border-left-color: var(--cs-red);
+        color: var(--cs-ink);
+        font-weight: 700;
+    }
+    .cs-toc__part ul {
+        margin-bottom: 12px;
+    }
+    /* Only the part being read shows its chapters. */
+    .cs-toc.is-ready .cs-toc__part:not(.is-open):not(.is-flat) ul {
+        display: none;
+    }
+    .cs-toc__part.is-open .cs-toc__name {
+        color: var(--cs-red);
+    }
+}
+
+@media (max-width: 1099.98px) {
+    .cs-case .cs-navbar {
+        position: relative;
+    }
+    .cs-read {
+        padding-top: 32px;
+    }
+    .cs-toc {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        margin: 0 calc(var(--cs-gutter) * -1);
+        border-block: 1px solid var(--cs-rule);
+        background: var(--cs-paper);
+    }
+    .cs-toc__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        min-height: 52px;
+        padding: 0 var(--cs-gutter);
+        border: 0;
+        background: none;
+        color: var(--cs-ink);
+        font: inherit;
+        font-size: .9375rem;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+    }
+    .cs-toc__toggle:focus-visible {
+        outline-offset: -3px;
+    }
+    .cs-toc__now {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .cs-toc__hint {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--cs-red);
+    }
+    .cs-toc__hint svg {
+        transition: transform .2s;
+    }
+    .cs-toc.is-open .cs-toc__hint svg {
+        transform: rotate(180deg);
+    }
+    .cs-toc__list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 120px);
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--cs-paper);
+        border-bottom: 1px solid var(--cs-rule);
+        box-shadow: 0 24px 40px -24px rgba(16, 16, 20, .35);
+    }
+    .cs-toc .cs-toc__list {
+        padding: 8px var(--cs-gutter) 24px;
+    }
+    .cs-toc.is-ready:not(.is-open) .cs-toc__list {
+        display: none;
+    }
+    .cs-toc a {
+        min-height: 44px;
+    }
+    .cs-toc__name {
+        margin-top: 4px;
+        color: var(--cs-ink);
+    }
+    .cs-toc .cs-toc__link {
+        padding-left: 16px;
+        border-left: 2px solid var(--cs-rule);
+    }
+    .cs-toc [aria-current] {
+        color: var(--cs-red);
+        font-weight: 700;
+    }
+    .cs-toc .cs-toc__link[aria-current] {
+        border-left-color: var(--cs-red);
+    }
+}
+
+/* --- Chapters ------------------------------------------------------------ */
+
+.cs-chapter {
+    scroll-margin-top: calc(var(--cs-nav-h) + 24px);
+}
+.cs-chapter + .cs-chapter {
+    margin-top: clamp(64px, 7vw, 96px);
+}
+.cs-chapter + .cs-chapter--part {
+    margin-top: clamp(80px, 9vw, 128px);
+}
+.cs-case p.cs-chapter__part {
+    margin: 0 0 clamp(32px, 4vw, 48px);
+    padding-top: 16px;
+    border-top: 3px solid var(--cs-ink);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+    color: var(--cs-red);
+}
+.cs-case .cs-section__title {
+    max-width: 20em;
+    margin: 0 0 24px;
+    font-size: clamp(1.75rem, 3.1vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    color: var(--cs-ink);
+    text-wrap: balance;
+}
+.cs-chapter__label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--cs-ink-faint);
+}
+.cs-case .cs-prose p {
+    margin: 0 0 1.15em;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+}
+.cs-case .cs-prose p:last-child {
+    margin-bottom: 0;
+}
+.cs-chapter--overview .cs-prose p:first-child {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--cs-ink);
+}
+
+/* Sub-labels are small headings, not tracked capitals. */
+.cs-case .cs-brief__label,
+.cs-case .cs-challenge__label,
+.cs-case .cs-callout__title,
+.cs-case .cs-impact__label,
+.cs-case .cs-briefrows__label {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.4;
+    text-transform: none;
+    color: var(--cs-ink);
+}
+
+/* Overview: four short answers */
+.cs-case .cs-brief {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 48px;
+    margin-top: 48px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.cs-case .cs-brief__cell {
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--cs-rule);
+    background: none;
+}
+.cs-case .cs-brief__label {
+    margin: 0 0 8px;
+}
+.cs-case .cs-brief__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--cs-ink-soft);
+}
+
+/* Short lists */
+.cs-case .cs-callout {
+    max-width: none;
+    margin-top: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+.cs-case .cs-callout__title {
+    margin-bottom: 12px;
+}
+.cs-case .cs-callout__list li {
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--cs-rule);
+    font-size: 1.0625rem;
+    color: var(--cs-ink);
+}
+.cs-case .cs-callout__list li::before {
+    content: none;
+}
+.cs-case .cs-fold__body .cs-callout {
+    margin-top: 0;
+}
+.cs-case .cs-fold__body .cs-callout__list li:first-child {
+    border-top: 0;
+}
+
+/* The challenge: the question gets the room */
+.cs-case p.cs-challenge__question {
+    margin: 0 0 32px;
+    padding: clamp(28px, 4.5vw, 56px);
+    border-radius: 16px;
+    background: var(--cs-ink);
+    color: #fff;
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+    text-wrap: pretty;
+}
+.cs-case .cs-challenge__text {
+    margin: 0;
+}
+.cs-case .cs-challenge__label {
+    margin: 40px 0 12px;
+}
+.cs-case .cs-questions {
+    display: block;
+    margin: 0;
+}
+.cs-case .cs-questions li {
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--cs-rule);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1.0625rem;
+    color: var(--cs-ink);
+}
+.cs-case .cs-questions li::before {
+    content: none;
+}
+.cs-case .cs-metrics {
+    display: block;
+}
+.cs-case .cs-metric {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--cs-rule);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.cs-case .cs-metric__value {
+    font-size: 1.5rem;
+    color: var(--cs-red);
+}
+.cs-case .cs-metric__label {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--cs-ink);
+}
+
+/* What was wrong, what we shipped */
+.cs-case .cs-needs {
+    margin-top: 56px;
+}
+.cs-case .cs-needs__group + .cs-needs__group {
+    margin-top: 56px;
+}
+.cs-case .cs-needs__name {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+.cs-case .cs-needs__role {
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: normal;
+    color: var(--cs-ink-faint);
+}
+.cs-case .cs-needs__head,
+.cs-case .cs-needs__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    margin: 0;
+}
+.cs-case .cs-needs__head {
+    padding-bottom: 8px;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--cs-ink-faint);
+}
+.cs-case .cs-needs__pair {
+    padding: 18px 0;
+    border-top: 1px solid var(--cs-rule);
+}
+.cs-case .cs-needs__pair p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--cs-ink-soft);
+}
+.cs-case .cs-needs__solution p {
+    font-weight: 600;
+    color: var(--cs-ink);
+}
+.cs-case .cs-needs__tag {
+    display: none;
+}
+
+/* Impact and lessons */
+.cs-case .cs-impact,
+.cs-case .cs-learnings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 48px;
+    margin-top: 48px;
+}
+.cs-case .cs-impact__label {
+    margin: 0;
+    padding-bottom: 12px;
+}
+.cs-case .cs-impact__col li {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.cs-case .cs-learning {
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 2px solid var(--cs-ink);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.cs-case .cs-learning__title {
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+.cs-case .cs-learning__text {
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+/* --- Pictures ------------------------------------------------------------ */
+
+.cs-case .cs-gallery {
+    gap: 40px;
+    margin-top: 40px;
+}
+.cs-case .cs-figure__frame {
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+}
+.cs-case .cs-figure__frame img {
+    height: auto;
+}
+.cs-case .cs-figure__caption {
+    max-width: var(--cs-measure);
+    font-size: .9375rem;
+    color: var(--cs-ink-faint);
+}
+
+/* Style guide pages */
+.cs-case .cs-ds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+    margin-top: 40px;
+}
+.cs-case .cs-ds__tile,
+.cs-case .cs-ds__tile:hover {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+}
+.cs-case .cs-ds__tile img {
+    border: 1px solid var(--cs-rule);
+    border-radius: 8px;
+    aspect-ratio: 16 / 10;
+    object-position: left top;
+    transition: border-color .2s;
+}
+.cs-case .cs-ds__tile:hover img {
+    border-color: var(--cs-red);
+}
+.cs-case .cs-ds__title {
+    padding-top: 10px;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+.cs-case .cs-ds__tile:hover .cs-ds__title {
+    color: var(--cs-red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cs-case .cs-ds__tile:focus-visible {
+    outline-color: var(--ux-focus);
+}
+
+/* --- Reference panels ---------------------------------------------------- */
+
+.cs-case .cs-fold {
+    margin-top: 40px;
+    border-color: var(--cs-rule);
+}
+.cs-case .cs-fold__summary {
+    min-height: 64px;
+    font-size: 1.0625rem;
+}
+.cs-case .cs-fold__summary:hover {
+    background: var(--cs-paper-alt);
+}
+.cs-case .cs-fold__body {
+    padding: 24px clamp(16px, 2.4vw, 28px) 28px;
+}
+.cs-case .cs-fold__body > * {
+    margin-top: 0;
+}
+
+/* --- Closing ------------------------------------------------------------- */
+
+.cs-case .cs-cta {
+    padding: clamp(56px, 7vw, 96px) 0;
+    background: var(--cs-red);
+}
+.cs-case .cs-cta__title {
+    max-width: 16em;
+    text-wrap: balance;
+}
+.cs-case p.cs-cta__text {
+    max-width: 36em;
+    color: #fff;
+}
+.cs-case .cs-cta .vlt-btn--primary {
+    background: #fff;
+    border-color: #fff;
+    color: var(--cs-red);
+}
+.cs-case .cs-cta__secondary,
+.cs-case .cs-cta__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+}
+.cs-case .cs-cta__links {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top-color: rgba(255, 255, 255, .35);
+    gap: 4px 16px;
+    font-size: 1rem;
+}
+.cs-case .cs-cta__links a:hover,
+.cs-case .cs-cta__secondary:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.cs-case .cs-cta__links span {
+    color: rgba(255, 255, 255, .6);
+}
+
+/* --- Smaller screens ----------------------------------------------------- */
+
+@media (max-width: 1099.98px) {
+    .cs-case .cs-facts__grid {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(auto-fill, minmax(min(150px, 40%), 1fr));
+        gap: 20px 24px;
+    }
+    .cs-toc + .cs-read__body {
+        padding-top: 48px;
+    }
+}
+@media (max-width: 767px) {
+    .cs-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cs-case .cs-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cs-case .cs-hero .cs-stat {
+        padding: 18px 12px 22px 0;
+    }
+    .cs-case .cs-chapter .cs-stats {
+        row-gap: 28px;
+    }
+    .cs-case .cs-brief,
+    .cs-case .cs-impact,
+    .cs-case .cs-learnings {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cs-case .cs-metric {
+        grid-template-columns: 6rem minmax(0, 1fr);
+        gap: 16px;
+    }
+    .cs-case .cs-needs__head {
+        display: none;
+    }
+    .cs-case .cs-needs__pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px 0;
+    }
+    .cs-case .cs-needs__tag {
+        display: block;
+        margin-bottom: 4px;
+        font-size: .875rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--cs-ink-faint);
+    }
+    .cs-case .cs-needs__solution .cs-needs__tag {
+        color: var(--cs-red);
+    }
+    .cs-case .cs-ds {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+    }
+    .cs-case .cs-prose p {
+        font-size: 1.0625rem;
+    }
+}
+
+/* The process map had its own indigo palette; on this page it uses the brand. */
+.cs-case .cs-process,
+.cs-case .cs-process__phase:nth-child(n) {
+    --pr-accent: var(--cs-red);
+    --ph: var(--cs-red);
+}
+.cs-case .cs-process__statement {
+    padding-left: 0;
+    border-left: 0;
+}
+.cs-case .cs-process__phase {
+    border-radius: 12px;
+    box-shadow: none;
+}
+.cs-case .cs-process__phase::before {
+    content: none;
+}
+.cs-case .cs-process__cycle {
+    background: var(--cs-paper-alt);
+}
+.cs-case .cs-cta__secondary {
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.cs-case .cs-process {
+    --pr-accent-soft: #faf3f3;
+}
+.cs-case .cs-process__block {
+    margin-bottom: 20px;
+}
+
+/* Three people, one row. */
+@media (min-width: 1100px) {
+    .cs-case .cs-personas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .cs-case .cs-persona {
+        padding: 20px;
+    }
+    .cs-case .cs-persona__role {
+        position: static;
+        align-self: flex-start;
+        display: inline-block;
+        margin-bottom: 16px;
+    }
+    .cs-case .cs-persona__facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 575px) {
+    /* The links wrap here, which left separators stranded at line starts. */
+    .cs-case .cs-cta__links span {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Polish: reading comfort, focus and the reference panels
+   ========================================================================== */
+
+/* Supporting text sits one step under the prose, not two. */
+.cs-case .cs-brief__text,
+.cs-case .cs-needs__pair p,
+.cs-case .cs-impact__col li,
+.cs-case .cs-learning__text {
+    font-size: 1.0625rem;
+}
+.cs-case .cs-fact__label {
+    font-size: .875rem;
+}
+
+/* Case file: what it really was is the point; the rest supports it. */
+.cs-case .cs-casefile__grid {
+    grid-template-columns: .8fr 1.5fr 1.1fr;
+}
+.cs-case .cs-casefile .cs-casefile__asked {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #fff;
+}
+.cs-case .cs-casefile .cs-casefile__meant {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    text-wrap: pretty;
+}
+.cs-case .cs-casefile__list li {
+    font-size: 1.0625rem;
+    font-weight: 500;
+}
+.cs-case .cs-casefile__list li::before {
+    top: .25em;
+}
+
+/* Term and explanation, side by side */
+.cs-case .cs-callout__list--terms li {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4px 24px;
+}
+.cs-callout__dash {
+    display: none;
+}
+
+/* The portal, close enough to read */
+.cs-case .cs-figure--closeup .cs-figure__frame {
+    aspect-ratio: 16 / 10;
+}
+.cs-case .cs-figure--closeup .cs-figure__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.42);
+    transform-origin: 46% 34%;
+}
+.cs-case .cs-figure__zoom {
+    padding: 8px 14px;
+    border: 0;
+    background: rgba(16, 16, 20, .82);
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+    transition: background .2s;
+}
+.cs-case .cs-figure__frame--zoom:hover .cs-figure__zoom {
+    background: var(--cs-red);
+}
+
+/* Panels: the bar stays in view while the panel is open, so it can be closed
+   from anywhere inside it. */
+.cs-case .cs-fold {
+    overflow: clip;
+    scroll-margin-top: calc(var(--cs-nav-h) + 24px);
+}
+.cs-case .cs-fold[open] > .cs-fold__summary {
+    position: sticky;
+    top: var(--cs-nav-h);
+    z-index: 5;
+    background: var(--cs-paper);
+}
+.cs-case .cs-fold__summary:active {
+    background: var(--cs-paper-alt);
+}
+@media (max-width: 1099.98px) {
+    .cs-case .cs-fold[open] > .cs-fold__summary {
+        top: 53px;
+    }
+}
+.cs-case .cs-fold .cs-briefrows__row:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.cs-case .cs-briefrows,
+.cs-case .cs-fold .cs-briefrows {
+    border-top: 0;
+}
+.cs-case .cs-persona__facts {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* Diagrams: no text under 13px, and labels in sentence case. */
+.cs-case .cs-process__label,
+.cs-case .cs-persona__label,
+.cs-case .cs-persona__role,
+.cs-case .cs-persona__facts dt,
+.cs-case .cs-empathy__label,
+.cs-case .cs-empathy__subject,
+.cs-case .cs-jchart__caption,
+.cs-case .cs-jchart__band em,
+.cs-case .cs-journey__label,
+.cs-case .cs-journey__mood,
+.cs-case .cs-journey__step,
+.cs-case .cs-ia__column-label,
+.cs-case .cs-uf__actor,
+.cs-case .cs-uf__badge,
+.cs-case .cs-uf__terminator,
+.cs-case .cs-uf__parallel-label,
+.cs-case .cs-uf__track-label {
+    font-size: max(13px, .875rem);
+    letter-spacing: 0;
+    text-transform: none;
+}
+.cs-case .cs-empathy__label,
+.cs-case .cs-jchart__caption {
+    font-size: 1.0625rem;
+}
+.cs-case .cs-ia__node li,
+.cs-case .cs-ia__shared-note,
+.cs-case .cs-ia__entry span,
+.cs-case .cs-uf__diamond span,
+.cs-case .cs-uf__track-step,
+.cs-case .cs-process__tags li,
+.cs-case .cs-process__toollist li,
+.cs-case .cs-jchart__tip {
+    font-size: max(13px, .875rem);
+}
+.cs-case .cs-ia__node-title,
+.cs-case .cs-ia__role p,
+.cs-case .cs-uf__head p,
+.cs-case .cs-uf__answer-text,
+.cs-case .cs-persona__context,
+.cs-case .cs-persona__facts dd {
+    font-size: max(14px, .9375rem);
+}
+
+/* The four category colours, dark enough for text on white. */
+.cs-case .cs-ia {
+    --ia-goods: #2460d8;
+    --ia-works: #0b756a;
+    --ia-service: #ad4d06;
+    --ia-auction: #7338dd;
+}
+.cs-case .cs-uf {
+    --uf-goods: #2460d8;
+    --uf-works: #0b756a;
+    --uf-service: #ad4d06;
+    --uf-auction: #7338dd;
+    --uf-yes: #15803d;
+}
+
+/* Supplier journey: one stage per row instead of five narrow columns. */
+.cs-case .cs-journey__label {
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+.cs-case .cs-journey__action,
+.cs-case .cs-journey__row p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+.cs-case .cs-journey__thought {
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+@media (min-width: 768px) {
+    .cs-case .cs-journey__track {
+        display: block;
+    }
+    .cs-case .cs-journey__stage,
+    .cs-case .cs-journey__stage--critical {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        gap: 0 20px;
+        padding: 20px 0;
+        border: 0;
+        border-top: 1px solid var(--cs-rule);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+    .cs-case .cs-journey__stage::before {
+        content: none;
+    }
+    .cs-case .cs-journey__head {
+        grid-area: 1 / 1;
+        margin: 0 0 8px;
+    }
+    .cs-case .cs-journey__mood {
+        grid-area: 2 / 1;
+        align-self: start;
+        justify-self: start;
+        margin: 0;
+    }
+    .cs-case .cs-journey__action {
+        grid-area: 1 / 2;
+    }
+    .cs-case .cs-journey__thought {
+        grid-area: 2 / 2;
+    }
+    .cs-case .cs-journey__row {
+        grid-row: 1 / 3;
+        margin: 0;
+    }
+    .cs-case .cs-journey__row--pain {
+        grid-column: 3;
+    }
+    .cs-case .cs-journey__row--gain {
+        grid-column: 4;
+    }
+}
+
+@media (max-width: 991px) {
+    .cs-case .cs-casefile__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 767px) {
+    .cs-case .cs-callout__list--terms li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.cs-case .cs-callout__list--terms li > span:last-child::first-letter {
+    text-transform: uppercase;
+}
+/* Each point names its own level where there is room for it. */
+@media (min-width: 992px) {
+    .cs-case .cs-jchart__tip {
+        opacity: 1;
+    }
+    .cs-case .cs-jchart__dot:not(.cs-jchart__dot--critical) .cs-jchart__tip {
+        padding: 0;
+        background: none;
+        color: var(--cs-ink);
+    }
+    .cs-case .cs-jchart__plot {
+        margin-top: 32px;
+    }
+    .cs-case .cs-jchart__band em {
+        display: none;
+    }
+}
+@media (max-width: 767px) {
+    .cs-case .cs-journey__thought {
+        margin-bottom: 16px;
+    }
+    .cs-case .cs-figure__zoom {
+        right: 8px;
+        bottom: 8px;
+        padding: 5px 11px;
+        font-size: 13px;
+    }
+}
+/* Where the levels are labelled at the side, they sit above their line so the
+   first points never cover them. */
+@media (max-width: 991.98px) {
+    .cs-case .cs-jchart__plot {
+        margin-top: 36px;
+    }
+    .cs-case .cs-jchart__band em {
+        top: auto;
+        bottom: 3px;
+        line-height: 1.3;
+        background: none;
+    }
+}

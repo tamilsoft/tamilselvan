@@ -456,13 +456,6 @@
 .cs-case .cs-callout__list li::before {
     content: none;
 }
-.cs-case .cs-fold__body .cs-callout {
-    margin-top: 0;
-}
-.cs-case .cs-fold__body .cs-callout__list li:first-child {
-    border-top: 0;
-}
-
 /* The challenge: the question gets the room */
 .cs-case p.cs-challenge__question {
     margin: 0 0 32px;
@@ -667,26 +660,6 @@
 }
 .cs-case .cs-ds__tile:focus-visible {
     outline-color: var(--ux-focus);
-}
-
-/* --- Reference panels ---------------------------------------------------- */
-
-.cs-case .cs-fold {
-    margin-top: 40px;
-    border-color: var(--cs-rule);
-}
-.cs-case .cs-fold__summary {
-    min-height: 64px;
-    font-size: 1.0625rem;
-}
-.cs-case .cs-fold__summary:hover {
-    background: var(--cs-paper-alt);
-}
-.cs-case .cs-fold__body {
-    padding: 24px clamp(16px, 2.4vw, 28px) 28px;
-}
-.cs-case .cs-fold__body > * {
-    margin-top: 0;
 }
 
 /* --- Closing ------------------------------------------------------------- */
@@ -931,32 +904,7 @@
     background: var(--cs-red);
 }
 
-/* Panels: the bar stays in view while the panel is open, so it can be closed
-   from anywhere inside it. */
-.cs-case .cs-fold {
-    overflow: clip;
-    scroll-margin-top: calc(var(--cs-nav-h) + 24px);
-}
-.cs-case .cs-fold[open] > .cs-fold__summary {
-    position: sticky;
-    top: var(--cs-nav-h);
-    z-index: 5;
-    background: var(--cs-paper);
-}
-.cs-case .cs-fold__summary:active {
-    background: var(--cs-paper-alt);
-}
-@media (max-width: 1099.98px) {
-    .cs-case .cs-fold[open] > .cs-fold__summary {
-        top: 53px;
-    }
-}
-.cs-case .cs-fold .cs-briefrows__row:first-child {
-    padding-top: 0;
-    border-top: 0;
-}
-.cs-case .cs-briefrows,
-.cs-case .cs-fold .cs-briefrows {
+.cs-case .cs-briefrows {
     border-top: 0;
 }
 .cs-case .cs-persona__facts {

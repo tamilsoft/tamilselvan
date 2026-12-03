@@ -2176,18 +2176,12 @@ function personas(array $people): string
 }
 
 /**
- * Folds a block behind a native <details> toggle. A null label leaves the
- * block open, so a section only folds what its data asks to fold.
+ * Content used to fold behind a <details> toggle; every block now shows in
+ * full. The label is kept in the data but no longer rendered.
  */
 function fold(string $html, ?string $label): string
 {
-    if ($label === null || $label === '' || $html === '') {
-        return $html;
-    }
-    return '<details class="cs-fold">'
-         . '<summary class="cs-fold__summary"><span>' . e($label) . '</span><span class="cs-fold__icon" aria-hidden="true"></span></summary>'
-         . '<div class="cs-fold__body">' . $html . '</div>'
-         . '</details>';
+    return $html;
 }
 
 /**
@@ -2672,16 +2666,6 @@ function render_work(string $slug): string
                 });
             }
 
-            // A tall panel can be closed from anywhere inside it (its bar stays
-            // in view); bring the closed panel back on screen afterwards.
-            document.querySelectorAll('.cs-fold').forEach(function (fold) {
-                fold.addEventListener('toggle', function () {
-                    if (!fold.open && fold.getBoundingClientRect().top < 60) {
-                        fold.scrollIntoView({ behavior: 'instant', block: 'start' });
-                    }
-                });
-            });
-
             window.addEventListener('scroll', onScroll, { passive: true });
             window.addEventListener('resize', onScroll);
             onScroll();
@@ -2802,12 +2786,10 @@ function render_work(string $slug): string
 <?php
     $html = ob_get_clean();
 
-    // Read time from the words a reader sees without opening anything: folded
-    // panels are reference material, not part of the read. 230 words a minute.
+    // Read time from the words on the page. 230 words a minute.
     $minutes = 1;
     if (preg_match('~<main[^>]*>(.*)</main>~s', $html, $m)) {
-        $visible = preg_replace('~<details class="cs-fold">.*?</details>~s', '', $m[1]);
-        $visible = preg_replace('~<script\b.*?</script>~s', '', $visible);
+        $visible = preg_replace('~<script\b.*?</script>~s', '', $m[1]);
         $minutes = max(1, (int) round(str_word_count(strip_tags($visible)) / 230));
     }
     return str_replace('{{READ_MIN}}', (string) $minutes, $html);

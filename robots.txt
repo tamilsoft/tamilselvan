@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /php-src/
-
-Sitemap: https://tamilsoft-design.vercel.app/sitemap.xml

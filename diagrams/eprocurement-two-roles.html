@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two roles, one spine · Karnataka eProcurement</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #f6f6f9;
+      --color-ink:    #101014;
+      --color-muted:  #4a4a54;
+      --color-accent: #c3323a;
+      --font-sans:  'Manrope', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono:  'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1160px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .lede {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 44rem;
+      margin-bottom: 1.5rem;
+    }
+    .scroll { overflow-x: auto; }
+    svg { width: 100%; min-width: 1100px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Karnataka eProcurement · Structure</p>
+    <h1>Two roles, one spine</h1>
+    <p class="lede">Departments originate a tender; suppliers respond to it. Both start at the same sign-in and end in Accounts, where money moves. The department side runs the same four stages for every category, so one component library could serve all 2,000+ screens.</p>
+
+    <div class="scroll">
+    <svg viewBox="0 56 1100 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eprocurement-two-roles-title eprocurement-two-roles-desc">
+      <title id="eprocurement-two-roles-title">Two roles, one spine</title>
+      <desc id="eprocurement-two-roles-desc">Swimlane of the Karnataka eProcurement platform: departments move a requirement through catalogue, estimate, tender and contract; suppliers find the published tender, bid and bill; both share sign-in and Accounts.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a4a54"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c3323a"/></marker>
+      </defs>
+
+      <rect y="56" width="1100" height="444" fill="#f6f6f9"/>
+
+      <!-- Lane dividers -->
+      <line x1="40" y1="80" x2="1080" y2="80" stroke="rgba(16,16,20,0.22)" stroke-width="1"/>
+      <line x1="40" y1="200" x2="1080" y2="200" stroke="rgba(16,16,20,0.10)" stroke-width="1"/>
+      <line x1="40" y1="300" x2="1080" y2="300" stroke="rgba(16,16,20,0.10)" stroke-width="1"/>
+      <line x1="40" y1="420" x2="1080" y2="420" stroke="rgba(16,16,20,0.22)" stroke-width="1"/>
+      <line x1="160" y1="80" x2="160" y2="420" stroke="rgba(16,16,20,0.22)" stroke-width="1"/>
+
+      <!-- Lane labels -->
+      <text x="56" y="144" fill="#4a4a54" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">DEPARTMENT</text>
+      <text x="56" y="254" fill="#4a4a54" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PLATFORM</text>
+      <text x="56" y="364" fill="#4a4a54" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">SUPPLIER</text>
+
+      <!-- Spine bracket over the four department stages -->
+      <path d="M 312,112 V 104 H 900 V 112" fill="none" stroke="rgba(16,16,20,0.30)" stroke-width="0.8"/>
+      <rect x="440" y="96" width="332" height="16" fill="#f6f6f9"/>
+      <text x="606" y="107" fill="#5b5b66" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">SAME 4 STAGES · GOODS · WORKS · SERVICE · AUCTION</text>
+
+      <!-- Arrows (drawn before boxes) -->
+      <!-- Sign in → Catalogue (department side) -->
+      <path d="M 232,226 V 156 Q 232,148 240,148 H 312" fill="none" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Sign in → Find tender (supplier side) -->
+      <path d="M 232,274 V 352 Q 232,360 240,360 H 624" fill="none" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Department spine -->
+      <line x1="432" y1="148" x2="468" y2="148" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="588" y1="148" x2="624" y2="148" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="744" y1="148" x2="780" y2="148" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Tender → Find tender: the handoff between roles -->
+      <line x1="684" y1="172" x2="684" y2="336" stroke="#c3323a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Supplier steps -->
+      <line x1="744" y1="360" x2="780" y2="360" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="900" y1="360" x2="936" y2="360" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Contract → Accounts -->
+      <path d="M 900,148 H 988 Q 996,148 996,156 V 226" fill="none" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Bill → Accounts -->
+      <line x1="996" y1="336" x2="996" y2="274" stroke="#4a4a54" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels -->
+      <rect x="692" y="244" width="64" height="12" rx="2" fill="#f6f6f9"/>
+      <text x="724" y="253" fill="#c3323a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PUBLISHED</text>
+      <rect x="1004" y="176" width="52" height="12" rx="2" fill="#f6f6f9"/>
+      <text x="1030" y="185" fill="#4a4a54" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EMD</text>
+      <rect x="1004" y="300" width="52" height="12" rx="2" fill="#f6f6f9"/>
+      <text x="1030" y="309" fill="#4a4a54" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PAYMENT</text>
+
+      <!-- Platform: Sign in -->
+      <rect x="180" y="226" width="104" height="48" rx="6" fill="rgba(16,16,20,0.05)" stroke="#4a4a54" stroke-width="1"/>
+      <text x="232" y="248" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Sign in</text>
+      <text x="232" y="262" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">login / signup</text>
+
+      <!-- Department: Catalogue -->
+      <rect x="312" y="124" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="372" y="146" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Catalogue</text>
+      <text x="372" y="160" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">raise requirement</text>
+
+      <!-- Department: Estimate -->
+      <rect x="468" y="124" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="528" y="146" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Estimate</text>
+      <text x="528" y="160" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">indent · SR</text>
+
+      <!-- Department: Tender (focal) -->
+      <rect x="624" y="124" width="120" height="48" rx="6" fill="rgba(195,50,58,0.08)" stroke="#c3323a" stroke-width="1"/>
+      <text x="684" y="146" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Tender</text>
+      <text x="684" y="160" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">statutory steps</text>
+
+      <!-- Department: Contract -->
+      <rect x="780" y="124" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="840" y="146" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Contract</text>
+      <text x="840" y="160" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">award · terms</text>
+
+      <!-- Platform: Accounts -->
+      <rect x="936" y="226" width="120" height="48" rx="6" fill="rgba(16,16,20,0.05)" stroke="#4a4a54" stroke-width="1"/>
+      <text x="996" y="248" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Accounts</text>
+      <text x="996" y="262" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">EMD · fees</text>
+
+      <!-- Supplier: Find tender -->
+      <rect x="624" y="336" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="684" y="358" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Find tender</text>
+      <text x="684" y="372" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">search · filter</text>
+
+      <!-- Supplier: Submit bid -->
+      <rect x="780" y="336" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="840" y="358" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Submit bid</text>
+      <text x="840" y="372" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">docs · queries</text>
+
+      <!-- Supplier: Bill & approval -->
+      <rect x="936" y="336" width="120" height="48" rx="6" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="996" y="358" fill="#101014" font-size="12" font-weight="600" font-family="'Manrope', sans-serif" text-anchor="middle">Bill &amp; approval</text>
+      <text x="996" y="372" fill="#5b5b66" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">price adjustment</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="440" x2="1080" y2="440" stroke="rgba(16,16,20,0.10)" stroke-width="0.8"/>
+      <text x="40" y="460" fill="#4a4a54" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+      <rect x="40" y="472" width="14" height="10" rx="2" fill="#ffffff" stroke="#101014" stroke-width="1"/>
+      <text x="60" y="480" fill="#4a4a54" font-size="9" font-family="'Manrope', sans-serif">Role step</text>
+
+      <rect x="148" y="472" width="14" height="10" rx="2" fill="rgba(16,16,20,0.05)" stroke="#4a4a54" stroke-width="1"/>
+      <text x="168" y="480" fill="#4a4a54" font-size="9" font-family="'Manrope', sans-serif">Shared by both roles</text>
+
+      <rect x="296" y="472" width="14" height="10" rx="2" fill="rgba(195,50,58,0.08)" stroke="#c3323a" stroke-width="1"/>
+      <text x="316" y="480" fill="#4a4a54" font-size="9" font-family="'Manrope', sans-serif">One pattern, reused across all 4 categories</text>
+
+      <line x1="552" y1="477" x2="580" y2="477" stroke="#c3323a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="588" y="480" fill="#4a4a54" font-size="9" font-family="'Manrope', sans-serif">Handoff between roles</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

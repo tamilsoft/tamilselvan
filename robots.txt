@@ -1,8 +1,0 @@
-# TAMILSOFT — Portfolio of Tamilselvan Madhu, Senior Product Designer
-# https://tamilsoft-design.vercel.app
-# © 2026 TAMILSOFT. All rights reserved.
-
-User-agent: *
-Allow: /
-
-Sitemap: https://tamilsoft-design.vercel.app/sitemap.xml
